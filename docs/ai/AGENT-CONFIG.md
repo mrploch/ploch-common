@@ -18,7 +18,7 @@ deliberately not recorded here.
 
 | Layer | What it holds | Where it is maintained |
 |---|---|---|
-| Repository, committed | `CLAUDE.md`, two rules, two hook scripts, Copilot, Gemini, Cursor, Windsurf, Junie, Qodo and OpenCode files | This repository |
+| Repository, committed | `CLAUDE.md`, nine rules (two hand-written, seven installed .NET rules), two hook scripts, Copilot, Gemini, Cursor, Windsurf, Junie, Qodo and OpenCode files | This repository |
 | Repository, git-ignored but deployed locally | The rest of the rules, `skills/`, `agents/`, `settings.json`, `settings.local.json`, `.mcp.json` | Copied in by the maintainer's configuration tooling; absent from a clean clone |
 | Ancestor (workspace) folder | Its own `CLAUDE.md`, rules, skills, MCP servers and settings | The maintainer's workspace; not part of this repository |
 | User profile | Plugins, user skills, hooks, settings | The individual developer |
@@ -28,6 +28,12 @@ The repository's `.gitignore` states the intent: `.claude/rules/*` is ignored ex
 `todo-tasks-execution.md`, and `.claude/skills/`, `.claude/agents`, `.github/skills/`, `.claude/settings.json`,
 `.claude/settings.local.json` and `/.mcp.json` are ignored (`.gitignore:411-444`). A fresh clone therefore receives only
 two rules; everything else is deployed per machine.
+
+**Update (2026-11-29, [PLO-919](https://linear.app/ploch/issue/PLO-919)):** the seven .NET rules (code-quality, naming,
+project-naming, project-structure, documentation, dependencies, writing-dotnet-tests) are now committed too, installed
+by `ploch-ai-configuration/scripts/Install-DotnetAgentPlugins.ps1` into `.claude/rules/` (whitelisted in `.gitignore`),
+`.github/instructions/` and `.agents/rules/`, with an index block in `AGENTS.md`. A fresh clone receives nine Claude
+Code rules. The installer owns those files and overwrites them on its next run; the inventory below predates them.
 
 ## 2. Committed in this repository
 
