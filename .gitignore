@@ -434,6 +434,15 @@ identifier.sqlite
 .claude/rules/*
 !.claude/rules/change-log.md
 !.claude/rules/todo-tasks-execution.md
+# .NET rules installed and owned by ploch-ai-configuration scripts/Install-DotnetAgentPlugins.ps1
+# (PLO-919). Real files, not symlinks; re-run the installer to update them.
+!.claude/rules/code-quality.md
+!.claude/rules/naming.md
+!.claude/rules/project-naming.md
+!.claude/rules/project-structure.md
+!.claude/rules/documentation.md
+!.claude/rules/dependencies.md
+!.claude/rules/writing-dotnet-tests.md
 
 # Local research/scratch files
 last-session.ps1
