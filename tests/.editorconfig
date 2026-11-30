@@ -45,7 +45,11 @@ dotnet_naming_rule.method_rule.import_to_resharper = True
 dotnet_naming_rule.method_rule.resharper_description = Methods
 dotnet_naming_rule.method_rule.resharper_guid = 8284009d-e743-4d89-9402-a5bf9a89b657
 dotnet_naming_rule.method_rule.resharper_style = AaBb_aaBb, AaBb
-dotnet_naming_rule.method_rule.severity = warning
+# Off for tests (PLO-919): test methods are sentences, <Member>_should_<expected_behaviour>[_when_<condition>],
+# in which real names keep their declared casing (Constructor_should_set_Descriptor_and_Name). No Roslyn
+# capitalisation style allows lower-case words beside PascalCase names, so first_word_upper flagged every such test in
+# the IDE (Visual Studio, and Rider through import_to_resharper); the command-line build never reported it.
+dotnet_naming_rule.method_rule.severity = none
 dotnet_naming_rule.method_rule.style = upper_camel_case_underscore_tolerant_style
 dotnet_naming_rule.method_rule.symbols = method_symbols
 dotnet_naming_rule.unity_serialized_field_rule.import_to_resharper = True

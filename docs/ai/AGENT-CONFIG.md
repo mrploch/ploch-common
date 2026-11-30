@@ -26,8 +26,8 @@ deliberately not recorded here.
 
 The repository's `.gitignore` states the intent: `.claude/rules/*` is ignored except `change-log.md` and
 `todo-tasks-execution.md`, and `.claude/skills/`, `.claude/agents`, `.github/skills/`, `.claude/settings.json`,
-`.claude/settings.local.json` and `/.mcp.json` are ignored (`.gitignore:411-444`). A fresh clone therefore receives only
-two rules; everything else is deployed per machine.
+`.claude/settings.local.json` and `/.mcp.json` are ignored (`.gitignore:411-444`). Before PLO-919 a fresh clone therefore
+received only those two rules; it now receives nine (see the update below), and everything else is deployed per machine.
 
 **Update (2026-11-29, [PLO-919](https://linear.app/ploch/issue/PLO-919)):** the seven .NET rules (code-quality, naming,
 project-naming, project-structure, documentation, dependencies, writing-dotnet-tests) are now committed too, installed
